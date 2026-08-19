@@ -1,20 +1,50 @@
 <div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
+
+# Muma Manyien — Luo New Testament
+
+A complete **Luo-language New Testament** app with chapter navigation, full-text search, bookmarks, a daily verse, and per-book study introductions.
+
 </div>
 
-# Run and deploy your AI Studio app
+## About
 
-This contains everything you need to run your app locally.
+This app contains the complete **Muma Manyien (New Testament)** in **Dholuo**, transcribed from the *Ratil New Testament*. It includes all 27 books, 260 chapters, and **7,957 verses**, plus the study-note introductions that open each book.
 
-View your app in AI Studio: https://ai.studio/apps/bcdf1b6b-eb2a-4755-a6a9-cb5720402dc6
+## Features
 
-## Run Locally
+- **27 books** — Mathayo (Matthew) through Fweny (Revelation)
+- **Chapter navigation** with a verse reader
+- **Full-text search** across every verse
+- **Bookmarks** to save favourite verses
+- **Daily verse** (a verse of the day)
+- **Book introductions** — author, place/date of writing, summary, overview, and section outline for every book
 
-**Prerequisites:**  Node.js
+## Project structure
 
+- `src/data/books/*.ts` — the Scripture text (one file per book, keyed by chapter → verse array)
+- `src/data/book-intros.ts` — the study-note introductions
+- `src/data/bible-data.ts` — the combined book index
+- `src/constants.ts` — book metadata (names, chapter counts, colours, groups)
+- `src/App.tsx` — the React UI
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+## Run locally
+
+**Prerequisites:** Node.js
+
+```bash
+npm install
+npm run dev
+```
+
+To build for production:
+
+```bash
+npm run build
+```
+
+## Note on the text
+
+The Scripture text is reproduced faithfully from the source, including its spelling and punctuation. A few verses whose numbers are omitted in the source edition have been handled as follows:
+
+- **Tich Joote (Acts) 2:11** and **7:29** — the verse text is present but its number was missing; the text has been split at the correct boundary.
+- **Mariko (Mark) 11:26** — this verse is not printed in this edition (a known textual variant); it is left blank so the remaining verse numbers stay aligned with standard references.
