@@ -47,4 +47,4 @@ npm run build
 The Scripture text is reproduced faithfully from the source, including its spelling and punctuation. A few verses whose numbers are omitted in the source edition have been handled as follows:
 
 - **Tich Joote (Acts) 2:11** and **7:29** — the verse text is present but its number was missing; the text has been split at the correct boundary.
-- **Mariko (Mark) 11:26** — this verse is not printed in this edition (a known textual variant); it is left blank so the remaining verse numbers stay aligned with standard references.
+- **Mariko (Mark) 11:26** — the verse number was omitted in the source, so its text had been merged onto the end of verse 25; it has been split back out at the correct boundary.

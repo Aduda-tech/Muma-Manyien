@@ -23,6 +23,7 @@ import { cn } from './lib/utils';
 import { BOOKS } from './constants';
 import { BIBLE_DATA } from './data/bible-data';
 import { BOOK_INTROS, BookIntro } from './data/book-intros';
+import { HEADINGS } from './data/headings';
 import { Book } from './types';
 
 // Storage key for bookmarks
@@ -687,7 +688,12 @@ export default function App() {
                       {BIBLE_DATA[selectedBook.name]?.[selectedChapter]?.map((verse, i) => {
                         const verseNum = i + 1;
                         const isBookmarked = isVerseBookmarked(selectedBook.name, selectedChapter, verseNum);
+                        const headings = (HEADINGS[selectedBook.name]?.[selectedChapter] ?? []).filter(h => h.verse === verseNum);
                         return (
+                          <>
+                          {headings.map((h, j) => (
+                            <h4 key={j} className="font-serif text-xl font-bold text-[#f97316] mt-8 mb-1 first:mt-0 text-left">{h.title}</h4>
+                          ))}
                           <div key={i} className="flex gap-4 group">
                             <span 
                               className={cn(
@@ -715,6 +721,7 @@ export default function App() {
                               </div>
                             </div>
                           </div>
+                          </>
                         );
                       })}
                       {(!BIBLE_DATA[selectedBook.name] || !BIBLE_DATA[selectedBook.name][selectedChapter]) && (
